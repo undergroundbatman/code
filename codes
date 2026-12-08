@@ -1,0 +1,759 @@
+//Linear Search Binary Search
+
+
+customer_ids = [102, 205, 150, 123, 301, 110, 145]
+
+def linear_search(customer_list, target_id):
+    for i in range(len(customer_list)):
+        if customer_list[i] == target_id:
+            return True
+    return False
+
+
+def binary_search(sorted_list, target_id):
+    low = 0
+    high = len(sorted_list) - 1
+
+    while low <= high:
+        mid = (low + high) // 2
+
+        if sorted_list[mid] == target_id:
+            return True
+        elif sorted_list[mid] < target_id:
+            low = mid + 1
+        else:
+            high = mid - 1
+
+    return False
+
+
+search_id = int(input("Enter customer ID to search: "))
+
+found_linear = linear_search(customer_ids, search_id)
+
+print("Linear Search: Found" if found_linear else "Linear Search: Not Found")
+
+sorted_ids = sorted(customer_ids)
+
+found_binary = binary_search(sorted_ids, search_id)
+
+print("Binary Search: Found" if found_binary else "Binary Search: Not Found")
+
+
+//Selection Sort Bubble Sort
+
+salaries = [45000.0, 38000.5, 52000.75, 61000.0, 17450.0,
+            70000.0, 56000.0, 49000.5]
+
+
+def selection_sort(salary_list):
+    n = len(salary_list)
+
+    for i in range(n):
+        min_index = i
+
+        for j in range(i + 1, n):
+            if salary_list[j] < salary_list[min_index]:
+                min_index = j
+
+        salary_list[i], salary_list[min_index] = salary_list[min_index], salary_list[i]
+
+    return salary_list
+
+
+def bubble_sort(salary_list):
+    n = len(salary_list)
+
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if salary_list[j] > salary_list[j + 1]:
+                salary_list[j], salary_list[j + 1] = salary_list[j + 1], salary_list[j]
+
+    return salary_list
+
+
+sorted_salaries_selection = selection_sort(salaries.copy())
+
+print("Top 5 Salaries (Selection Sort):",
+      sorted_salaries_selection[-5:][::-1])
+
+
+sorted_salaries_bubble = bubble_sort(salaries.copy())
+
+print("Top 5 Salaries (Bubble Sort):",
+      sorted_salaries_bubble[-5:][::-1])
+
+
+//Real time Undo Redo System
+
+
+class TextEditor:
+
+    def __init__(self):
+        self.document = ""
+        self.undo_stack = []
+        self.redo_stack = []
+
+    # Make a new change
+    def make_change(self, change):
+        self.undo_stack.append(self.document)
+        self.document += change
+        self.redo_stack.clear()
+
+        print("\nChange made.")
+        self.display_state()
+
+    # Undo last change
+    def undo_action(self):
+        if self.undo_stack:
+            self.redo_stack.append(self.document)
+            self.document = self.undo_stack.pop()
+            print("\nUndo performed.")
+        else:
+            print("\nNo more actions to undo.")
+
+        self.display_state()
+
+    # Redo last undone change
+    def redo_action(self):
+        if self.redo_stack:
+            self.undo_stack.append(self.document)
+            self.document = self.redo_stack.pop()
+            print("\nRedo performed.")
+        else:
+            print("\nNo more actions to redo.")
+
+        self.display_state()
+
+    # Display current document
+    def display_state(self):
+        print("Current Document State:", self.document)
+
+    # Run the editor (menu-driven)
+    def run_editor(self):
+        while True:
+            print("\n--- MENU ---")
+            print("1. Make a Change")
+            print("2. Undo")
+            print("3. Redo")
+            print("4. Display Document State")
+            print("5. Exit")
+
+            choice = input("Enter your choice: ")
+
+            if choice == '1':
+                change = input("Enter text to add: ")
+                self.make_change(change)
+
+            elif choice == '2':
+                self.undo_action()
+
+            elif choice == '3':
+                self.redo_action()
+
+            elif choice == '4':
+                self.display_state()
+
+            elif choice == '5':
+                print("Exiting...")
+                break
+
+            else:
+                print("Invalid choice. Try again!")
+
+
+# Run the editor
+editor = TextEditor()
+editor.run_editor()
+
+
+//Student record management system
+
+
+class StudentNode:
+    def __init__(self, roll_no, name, marks):
+        self.roll_no = roll_no
+        self.name = name
+        self.marks = marks
+        self.next = None
+
+
+class StudentLinkedList:
+    def __init__(self):
+        self.head = None
+
+    # Add student
+    def add_student(self, roll_no, name, marks):
+        new_node = StudentNode(roll_no, name, marks)
+
+        if self.head is None:
+            self.head = new_node
+        else:
+            current = self.head
+
+            while current.next:
+                current = current.next
+
+            current.next = new_node
+
+        print("Student record added.")
+
+    # Delete student
+    def delete_student(self, roll_no):
+        current = self.head
+        prev = None
+
+        while current:
+            if current.roll_no == roll_no:
+                if prev:
+                    prev.next = current.next
+                else:
+                    self.head = current.next
+
+                print("Student record deleted.")
+                return
+
+            prev = current
+            current = current.next
+
+        print("Student not found.")
+
+    # Update student
+    def update_student(self, roll_no, new_name, new_marks):
+        current = self.head
+
+        while current:
+            if current.roll_no == roll_no:
+                current.name = new_name
+                current.marks = new_marks
+                print("Student record updated.")
+                return
+
+            current = current.next
+
+        print("Student not found.")
+
+    # Search student
+    # Added because the menu calls this method,
+    # but its definition is not visible in the images.
+    def search_student(self, roll_no):
+        current = self.head
+
+        while current:
+            if current.roll_no == roll_no:
+                print("Student Found:")
+                print("Roll No:", current.roll_no)
+                print("Name:", current.name)
+                print("Marks:", current.marks)
+                return
+
+            current = current.next
+
+        print("Student not found.")
+
+    # Display students
+    def display_students(self, sort_by="roll_no", ascending=True):
+        students = []
+        current = self.head
+
+        while current:
+            students.append(
+                (current.roll_no, current.name, current.marks)
+            )
+            current = current.next
+
+        if sort_by == "roll_no":
+            students.sort(
+                key=lambda x: x[0],
+                reverse=not ascending
+            )
+
+        elif sort_by == "marks":
+            students.sort(
+                key=lambda x: x[2],
+                reverse=not ascending
+            )
+
+        if not students:
+            print("No records to display.")
+            return
+
+        print("\nStudent Records:")
+
+        for s in students:
+            print(
+                f"Roll No: {s[0]}, Name: {s[1]}, Marks: {s[2]}"
+            )
+
+
+# Menu for interaction
+def menu():
+    system = StudentLinkedList()
+
+    while True:
+        print("\n--- Student Record Management Menu ---")
+        print("1. Add Student")
+        print("2. Delete Student")
+        print("3. Update Student")
+        print("4. Search Student")
+        print("5. Display All Students")
+        print("6. Exit")
+
+        choice = input("Enter your choice (1-6): ")
+
+        if choice == '1':
+            roll = int(input("Enter Roll No: "))
+            name = input("Enter Name: ")
+            marks = int(input("Enter Marks: "))
+
+            system.add_student(roll, name, marks)
+
+        elif choice == '2':
+            roll = int(input("Enter Roll No to delete: "))
+            system.delete_student(roll)
+
+        elif choice == '3':
+            roll = int(input("Enter Roll No to update: "))
+            name = input("Enter New Name: ")
+            marks = int(input("Enter New Marks: "))
+
+            system.update_student(roll, name, marks)
+
+        elif choice == '4':
+            roll = int(input("Enter Roll No to search: "))
+            system.search_student(roll)
+
+        elif choice == '5':
+            sort_key = input(
+                "Sort by 'roll_no' or 'marks': "
+            ).strip()
+
+            order = input(
+                "In order 'asc' or 'desc': "
+            ).strip()
+
+            ascending = True if order == 'asc' else False
+
+            system.display_students(
+                sort_by=sort_key,
+                ascending=ascending
+            )
+
+        elif choice == '6':
+            print("Exiting Student Record Management System.")
+            break
+
+        else:
+            print("Invalid choice. Try again!")
+
+
+# Start the system
+menu()
+
+//Implementation of Hash Table using chaining
+
+class HashTable:
+    def __init__(self, size=10):
+        self.size = size
+        self.table = [[] for _ in range(size)]
+
+    # Hash function
+    def hash_function(self, key):
+        return key % self.size
+
+    # Insert a key-value pair
+    def insert(self, key, value):
+        index = self.hash_function(key)
+
+        for pair in self.table[index]:
+            if pair[0] == key:
+                pair[1] = value
+                print("Key updated")
+                return
+
+        self.table[index].append([key, value])
+        print("Key inserted")
+
+    # Search a key
+    def search(self, key):
+        index = self.hash_function(key)
+
+        for pair in self.table[index]:
+            if pair[0] == key:
+                return pair[1]
+
+        return None
+
+    # Delete a key
+    def delete(self, key):
+        index = self.hash_function(key)
+
+        for i, pair in enumerate(self.table[index]):
+            if pair[0] == key:
+                del self.table[index][i]
+                print("Key deleted")
+                return
+
+        print("Key not found")
+
+    # Display hash table
+    def display(self):
+        print("\nHash Table:")
+        for i, bucket in enumerate(self.table):
+            print(i, ":", bucket)
+
+
+# Example usage
+ht = HashTable()
+
+ht.insert(15, "Apple")
+ht.insert(25, "Banana")
+ht.insert(35, "Cherry")
+
+print("Search:", ht.search(25))
+
+ht.delete(25)
+
+print("After deletion:", ht.search(25))
+
+ht.display()
+
+
+//Extendible Hashing Implementation
+
+class Bucket:
+    def __init__(self, depth, size):
+        self.depth = depth
+        self.size = size
+        self.items = {}
+
+    def is_full(self):
+        return len(self.items) >= self.size
+
+    def insert(self, key, value):
+        self.items[key] = value
+
+    def delete(self, key):
+        if key in self.items:
+            del self.items[key]
+
+    def search(self, key):
+        return self.items.get(key, None)
+
+
+class ExtendibleHashTable:
+    def __init__(self, bucket_size=2):
+        self.global_depth = 1
+        self.bucket_size = bucket_size
+        self.directory = [
+            Bucket(self.global_depth, bucket_size)
+            for _ in range(2 ** self.global_depth)
+        ]
+
+    def hash(self, key):
+        return hash(key) & ((1 << self.global_depth) - 1)
+
+    def insert(self, key, value):
+        index = self.hash(key)
+        bucket = self.directory[index]
+
+        if key in bucket.items or not bucket.is_full():
+            bucket.insert(key, value)
+            print("Inserted:", key)
+            return
+
+        self.split_bucket(index)
+        self.insert(key, value)
+
+    def split_bucket(self, index):
+        old_bucket = self.directory[index]
+        local_depth = old_bucket.depth
+
+        old_bucket.depth += 1
+
+        if old_bucket.depth > self.global_depth:
+            self.double_directory()
+
+        new_bucket = Bucket(old_bucket.depth, self.bucket_size)
+
+        for i in range(len(self.directory)):
+            if (self.directory[i] is old_bucket
+                    and ((i >> local_depth) & 1)):
+                self.directory[i] = new_bucket
+
+        old_items = list(old_bucket.items.items())
+        old_bucket.items.clear()
+
+        for key, value in old_items:
+            self.insert(key, value)
+
+    def double_directory(self):
+        print("Doubling directory size.")
+        self.directory += self.directory
+        self.global_depth += 1
+
+    def search(self, key):
+        index = self.hash(key)
+        value = self.directory[index].search(key)
+
+        if value is not None:
+            print("Found:", key, "with value:", value)
+        else:
+            print("Key not found.")
+
+        return value
+
+    def delete(self, key):
+        index = self.hash(key)
+        bucket = self.directory[index]
+
+        if key in bucket.items:
+            bucket.delete(key)
+            print("Key deleted:", key)
+        else:
+            print("Key not found for deletion.")
+
+    def display(self):
+        print("\nDirectory:")
+
+        seen = set()
+
+        for i, bucket in enumerate(self.directory):
+            if id(bucket) not in seen:
+                seen.add(id(bucket))
+                print(
+                    f"Bucket {i} (Depth {bucket.depth}): "
+                    f"{bucket.items}"
+                )
+
+
+
+# Example usage
+ht = ExtendibleHashTable(bucket_size=2)
+
+ht.insert(1, "One")
+ht.insert(2, "Two")
+ht.insert(3, "Three")
+ht.insert(4, "Four")
+ht.insert(5, "Five")
+
+ht.display()
+
+ht.search(3)
+ht.delete(3)
+ht.search(3)
+
+ht.display()
+
+
+//BSF DSF Traversal
+
+
+from collections import deque
+
+
+class Graph:
+    def __init__(self):
+        self.vertices = ['A', 'B', 'C', 'D']
+
+        self.adj_matrix = [
+            [0, 1, 1, 0],
+            [1, 0, 0, 1],
+            [1, 0, 0, 1],
+            [0, 1, 1, 0]
+        ]
+
+        self.adj_list = {
+            'A': ['B', 'C'],
+            'B': ['A', 'D'],
+            'C': ['A', 'D'],
+            'D': ['B', 'C']
+        }
+
+    # DFS Traversal
+    def dfs(self, start):
+        visited = set()
+        result = []
+
+        def dfs_visit(node):
+            visited.add(node)
+            result.append(node)
+
+            index = self.vertices.index(node)
+
+            for i in range(len(self.vertices)):
+                if (self.adj_matrix[index][i] == 1
+                        and self.vertices[i] not in visited):
+                    dfs_visit(self.vertices[i])
+
+        dfs_visit(start)
+        return result
+
+    # BFS Traversal
+    def bfs(self, start):
+        visited = set()
+        queue = deque([start])
+        result = []
+
+        while queue:
+            node = queue.popleft()
+
+            if node not in visited:
+                visited.add(node)
+                result.append(node)
+
+                for neighbor in self.adj_list[node]:
+                    if neighbor not in visited:
+                        queue.append(neighbor)
+
+        return result
+
+
+# Main menu
+def menu():
+    graph = Graph()
+
+    while True:
+        print("\n--- Graph Traversal Menu ---")
+        print("1. DFS")
+        print("2. BFS")
+        print("3. Exit")
+
+        choice = input("Enter your choice: ")
+
+        if choice == '1':
+            start = input("Enter starting vertex (A/B/C/D): ").upper()
+
+            if start in graph.vertices:
+                print("DFS Traversal:", graph.dfs(start))
+            else:
+                print("Invalid vertex")
+
+        elif choice == '2':
+            start = input("Enter starting vertex (A/B/C/D): ").upper()
+
+            if start in graph.vertices:
+                print("BFS Traversal:", graph.bfs(start))
+            else:
+                print("Invalid vertex")
+
+        elif choice == '3':
+            print("Exiting...")
+            break
+
+        else:
+            print("Invalid choice. Try again!")
+
+
+menu()
+
+
+//Implementation of various operations on binary search tree
+
+
+class Node:
+    def __init__(self, key):
+        self.key = key
+        self.left = None
+        self.right = None
+
+
+class BST:
+
+    # Insert a node
+    def insert(self, root, key):
+        if root is None:
+            return Node(key)
+
+        if key < root.key:
+            root.left = self.insert(root.left, key)
+        elif key > root.key:
+            root.right = self.insert(root.right, key)
+
+        return root
+
+    # Search a node
+    def search(self, root, key):
+        if root is None or root.key == key:
+            return root
+
+        if key < root.key:
+            return self.search(root.left, key)
+        else:
+            return self.search(root.right, key)
+
+    # Inorder Traversal
+    def inorder(self, root):
+        if not root:
+            return []
+
+        return (self.inorder(root.left) + [root.key] +
+                self.inorder(root.right))
+
+    # Preorder Traversal
+    def preorder(self, root):
+        if not root:
+            return []
+
+        return ([root.key] + self.preorder(root.left) +
+                self.preorder(root.right))
+
+    # Postorder Traversal
+    def postorder(self, root):
+        if not root:
+            return []
+
+        return (self.postorder(root.left) +
+                self.postorder(root.right) + [root.key])
+
+    # Find minimum node
+    def minValueNode(self, node):
+        while node.left:
+            node = node.left
+
+        return node
+
+    # Delete a node
+    def delete(self, root, key):
+        if root is None:
+            return root
+
+        if key < root.key:
+            root.left = self.delete(root.left, key)
+
+        elif key > root.key:
+            root.right = self.delete(root.right, key)
+
+        else:
+            if root.left is None:
+                return root.right
+
+            elif root.right is None:
+                return root.left
+
+            temp = self.minValueNode(root.right)
+            root.key = temp.key
+            root.right = self.delete(root.right, temp.key)
+
+        return root
+
+
+# Main program
+bst = BST()
+root = None
+
+for key in [50, 30, 20, 40, 70, 60, 80]:
+    root = bst.insert(root, key)
+
+print("Inorder Traversal:", bst.inorder(root))
+print("Preorder Traversal:", bst.preorder(root))
+print("Postorder Traversal:", bst.postorder(root))
+
+print("Search 40:",
+      "Found" if bst.search(root, 40) else "Not Found")
+
+root = bst.delete(root, 20)
+
+print("After deleting 20 (Inorder):", bst.inorder(root))
+
+	
